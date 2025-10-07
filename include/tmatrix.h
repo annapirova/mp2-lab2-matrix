@@ -89,11 +89,8 @@ public:
   TDynamicVector& operator=(TDynamicVector&& v) noexcept
   {
     if (this != &v) {
-        delete[] pMem; 
-        sz = v.sz;
-        pMem = v.pMem;
-        v.sz = 0;
-        v.pMem = nullptr;
+        swap(sz, v.sz);
+        swap(pMem, v.pMem);
     }
     return *this;
   }
@@ -103,17 +100,11 @@ public:
   // индексация
   T& operator[](size_t ind)
   {
-    if(ind > sz - 1 || ind < 0){
-      throw out_of_range("Error index");
-    }
-    return pMem[ind];
+    return at(ind);
   }
   const T& operator[](size_t ind) const
   {
-    if(ind > sz - 1 || ind < 0){
-      throw out_of_range("Error index");
-    }
-    return pMem[ind];
+    return at(ind);
   }
   // индексация с контролем
   T& at(size_t ind)
@@ -361,7 +352,6 @@ public:
     TDynamicMatrix<T> result(sz);
     for(int i = 0; i < sz; i++){
       result.pMem[i] =  pMem[i] * v; 
-      cout << pMem[i] << " + " << v << "        error" << endl;
     }
     return result;
   }
