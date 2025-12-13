@@ -126,7 +126,7 @@ public:
           result[i] -= static_cast<T>(val);
       return result;
   }
-  TDynamicVector operator*(T val)
+  TDynamicVector operator*( T val)
   {
       TDynamicVector result(*this);
       for (size_t i = 0; i < sz; ++i)
@@ -153,11 +153,12 @@ public:
           result[i] = pMem[i] - v.pMem[i];
       return result;
   }
-  T operator*(const TDynamicVector& v) noexcept(noexcept(T()))
+  
+  int operator*(const TDynamicVector& v) noexcept(noexcept(T()))
   {
       if (sz != v.sz)
           throw  invalid_argument("Vectors must be same size");
-      T result = 0;
+      int result = 0;
       for (size_t i = 0; i < sz; ++i)
           result += pMem[i] * v.pMem[i];
       return result;
@@ -245,7 +246,7 @@ public:
 
   // матрично-скалярные операции
   TDynamicMatrix operator*(const T& val) const {
-      TDynamicMatrix result(sz);
+      TDynamicMatrix<T> result(sz);
       for (size_t i = 0; i < sz; ++i) {
           result[i] = pMem[i] * val;
       }
@@ -259,7 +260,8 @@ public:
           throw invalid_argument("Matrix and vector sizes mismatch");
       TDynamicVector<T>result(sz);
       for (size_t i = 0; i < sz; ++i)
-          result[i] = (*this)[i] * v;
+          for (size_t j = 0; j < sz; ++j)
+            result[i] += (*this)[i][j] * v[i];
       return result;
   }
 
